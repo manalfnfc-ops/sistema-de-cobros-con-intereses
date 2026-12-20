@@ -128,8 +128,8 @@ function botonWa(c, e) {
 
 function textoEstado(e) {
   if (e.estado === 'atrasado') return [fmt(e.interesPendiente), `${e.cuotasAtrasadas} ${e.cuotasAtrasadas === 1 ? 'cuota' : 'cuotas'} sin pagar desde el ${fechaLarga(e.fechaAtraso, true)}`];
-  if (e.estado === 'hoy') return e.cuota ? [fmt(e.interesPendiente), 'Su fecha es hoy'] : [fmt(e.saldoCapital), 'Su fecha es hoy · sin interés'];
-  if (e.estado === 'sininteres') return [fmt(e.saldoCapital), `Sin interés · fecha ${fechaLarga(e.proximo)}`];
+  if (e.estado === 'hoy') return e.cuota ? [fmt(e.interesPendiente), 'Su fecha es hoy'] : [fmt(e.saldoCapital), `Su fecha es hoy · debe ${fmt(e.saldoCapital)} · sin interés`];
+  if (e.estado === 'sininteres') return [fmt(e.saldoCapital), `Debe ${fmt(e.saldoCapital)} · sin interés · próxima fecha ${fechaLarga(e.proximo)}`];
   if (e.estado === 'pagado') return ['Pagado', 'Préstamo cancelado'];
   return [fmt(e.cuota), `Al día · próxima fecha ${fechaLarga(e.proximo)}`];
 }
@@ -203,11 +203,12 @@ function pintarInicio() {
   const T = totales();
   const hoy = T.A.filter(f => f.e.estado === 'hoy');
   const atr = T.A.filter(f => f.e.estado === 'atrasado').sort((a, b) => b.e.interesPendiente - a.e.interesPendiente);
-  const prox = T.A.filter(f => ['aldia', 'sininteres'].includes(f.e.estado) && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const prox = T.A.filter(f => f.e.estado === 'aldia' && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const sinInt = T.A.filter(f => f.e.estado === 'sininteres').sort((a, b) => b.e.saldoCapital - a.e.saldoCapital);
   const activos = new Set(T.A.map(f => f.c.id)).size;
   $app.innerHTML = hero(T) + `<main>${kpis(T, activos)}${avisoRespaldo()}
     <div class="cols"><div>${seccion('🔔 Cobrar hoy', hoy, 'Nadie tiene fecha hoy.', true, 's-hoy')}${seccion('🗓️ Próximos 7 días', prox, 'Nada en los próximos 7 días.', false, 's-prox')}</div>
-    <div>${seccion('⚠️ Atrasados', atr, 'Nadie atrasado. 🎉', true, 's-atr')}</div></div>
+    <div>${seccion('⚠️ Atrasados', atr, 'Nadie atrasado. 🎉', true, 's-atr')}${sinInt.length ? seccion('💼 Deudas sin interés', sinInt, '', true, 's-prox') : ''}</div></div>
     ${!horarioPermitido() ? '<div class="warnchip">Ahora estás fuera del horario de cobro de la Ley 2300 (L-V 7am-7pm, sábados 8am-3pm). Puedes abrir WhatsApp, pero mejor envía el mensaje dentro del horario.</div>' : ''}
   </main>${nav('inicio')}`;
 }
