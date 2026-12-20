@@ -4,8 +4,27 @@ import { hoyBogota } from './calc.js';
 const KEY = 'cobros-datos-v1';
 const vacio = () => ({ clientes: [], prestamos: [], pagos: [], respaldo: null });
 
+// Deja cada teléfono con su indicativo: +57 para Colombia si no trae otro.
+export function normalizarTelefono(t) {
+  if (!t) return null;
+  const s = String(t).trim(), dig = s.replace(/\D/g, '');
+  if (!dig) return null;
+  if (s.startsWith('+')) return '+' + dig;
+  if (dig.length === 10) return '+57' + dig;
+  if (dig.length === 12 && dig.startsWith('57')) return '+' + dig;
+  return '+' + dig;
+}
+
 export function leer() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.clientes)) return { ...vacio(), ...d }; } catch {}
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Array.isArray(d.clientes)) {
+      let cambio = false;
+      for (const c of d.clientes) { const n = normalizarTelefono(c.telefono); if (n !== (c.telefono ?? null)) { c.telefono = n; cambio = true; } }
+      if (cambio) localStorage.setItem(KEY, JSON.stringify(d));
+      return { ...vacio(), ...d };
+    }
+  } catch {}
   return vacio();
 }
 function guardar(d) {
@@ -35,7 +54,7 @@ export function accion(b) {
       const nombre = texto(b.nombre, 120);
       if (!nombre) throw new Error('Escribe el nombre');
       const pres = b.prestamo ? prestamoDe(b.prestamo) : null;
-      const c = { id: nuevoId(), nombre, telefono: texto(b.telefono, 30), nota: texto(b.nota, 300) };
+      const c = { id: nuevoId(), nombre, telefono: normalizarTelefono(texto(b.telefono, 30)), nota: texto(b.nota, 300) };
       d.clientes.push(c);
       if (pres) d.prestamos.push({ id: nuevoId(), cliente_id: c.id, ...pres });
       break;
@@ -44,7 +63,7 @@ export function accion(b) {
       const c = buscar('clientes', b.id, 'Cliente no encontrado');
       const nombre = texto(b.nombre, 120);
       if (!nombre) throw new Error('Escribe el nombre');
-      Object.assign(c, { nombre, telefono: texto(b.telefono, 30), nota: texto(b.nota, 300) });
+      Object.assign(c, { nombre, telefono: normalizarTelefono(texto(b.telefono, 30)), nota: texto(b.nota, 300) });
       break;
     }
     case 'crear_prestamo': {

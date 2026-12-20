@@ -82,7 +82,7 @@ export function telefonoWa(t) {
   if (!t) return null;
   const digitos = String(t).replace(/\D/g, '');
   if (String(t).trim().startsWith('+')) return digitos;
-  if (digitos.length === 10 && digitos.startsWith('3')) return '57' + digitos;
+  if (digitos.length === 10) return '57' + digitos;
   return digitos || null;
 }
 
