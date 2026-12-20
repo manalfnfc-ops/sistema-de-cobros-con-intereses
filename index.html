@@ -5,92 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:,">
-<meta name="theme-color" content="#0f3d3e">
+<meta name="theme-color" content="#0b2e2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2e2f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e9c46a' font-family='Arial' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E">
 <title>Cobros</title>
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--ink:#14201f;--muted:#5d6b69;--brand:#0f3d3e;--ok:#1f8a4c;--warn:#c98a00;--bad:#c0392b;--line:#e3e8e6;--r:14px}
-*{box-sizing:border-box}html,body{margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;padding-bottom:110px}
-header{background:var(--brand);color:#fff;padding:16px 16px 18px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:20px}header small{opacity:.8}
-.back{color:#fff;text-decoration:none;font-size:15px;display:inline-block;margin-bottom:6px}
-main{padding:14px;max-width:640px;margin:0 auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--card);border-radius:var(--r);padding:12px;border:1px solid var(--line)}
-.kpi b{display:block;font-size:19px;margin-top:4px}.kpi span{font-size:13px;color:var(--muted)}
-.kpi.bad b{color:var(--bad)}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:22px 4px 8px}
-.row{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:var(--r);padding:12px;margin-bottom:8px}
-.row.hoy{border-left-color:var(--warn)}.row.atrasado{border-left-color:var(--bad)}.row.sininteres{border-left-color:#7a8a88}.row.pagado{opacity:.6}
-.row .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.row .name{font-weight:600;text-decoration:none;color:inherit}
-.row .amt{font-weight:700;white-space:nowrap}
-.row .sub{font-size:13px;color:var(--muted);margin-top:3px}
-.btns{display:flex;gap:8px;margin-top:10px}
-button,.btn{font:inherit;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-block}
-.wa{background:#25d366;color:#05371b;font-weight:600}.wa[aria-disabled=true]{background:#dfe6e3;color:#6f7d7a;pointer-events:none}
-.pri{background:var(--brand);color:#fff;font-weight:600}.sec{background:#e7eeec;color:var(--ink)}
-.empty{color:var(--muted);font-size:14px;padding:4px 6px}
-.search{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px}
-.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--brand);color:#fff;font-size:34px;line-height:62px;padding:0;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:10}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
-.sheet h3{margin:0 0 12px}
-label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.check{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink)}.check input{width:auto}
-.err{color:var(--bad);font-size:14px;min-height:18px;margin-top:8px}
-.hint{font-size:13px;color:var(--muted)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
-.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}.kv span{color:var(--muted)}
-.pago{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#e7eeec;margin-left:6px}
-.tag.atrasado{background:#fbe3e0;color:var(--bad)}.tag.hoy{background:#fff1cc;color:#8a5f00}.tag.aldia{background:#dff3e6;color:var(--ok)}
-.menu button{display:block;width:100%;margin-bottom:8px;text-align:left;padding:15px}
-.link{background:none;color:var(--brand);padding:4px 0;flex:none;text-decoration:underline;font-size:14px}
+:root{--bg:#eef2f1;--card:#fff;--ink:#11201f;--muted:#64736f;--brand:#0b2e2f;--brand2:#14514f;--gold:#e9c46a;--ok:#1f9d55;--warn:#d99a00;--bad:#d64535;--gray:#8a9894;--line:#e2e8e6;--r:18px;--sh:0 1px 2px rgba(16,40,38,.06),0 6px 20px rgba(16,40,38,.06)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:96px}
+a{color:inherit}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#1d6b67 0%,var(--brand) 55%);color:#fff;padding:20px 18px 64px;border-radius:0 0 28px 28px}
+.hero .wrap{max-width:1040px;margin:0 auto}
+.hero .top{display:flex;justify-content:space-between;align-items:center}
+.hero h1{margin:0;font-size:22px;letter-spacing:-.01em}.hero small{opacity:.75;font-size:13px}
+.hero .big{margin-top:18px}.hero .big span{font-size:13px;opacity:.8}.hero .big b{display:block;font-size:32px;letter-spacing:-.02em;margin-top:2px}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;display:flex;margin-top:12px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;opacity:.9;margin-top:8px;flex-wrap:wrap}.legend em{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;opacity:.85;margin-bottom:10px}
+main{max-width:1040px;margin:-44px auto 0;padding:0 14px;position:relative}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;margin-bottom:8px}
+.kpi span{font-size:12.5px;color:var(--muted)}.kpi b{display:block;font-size:19px;margin-top:2px;letter-spacing:-.01em}
+.cols{display:grid;gap:0 18px}
+section h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+section h2 .n{background:#dfe7e5;color:var(--ink);border-radius:20px;padding:2px 9px;font-size:12px;letter-spacing:0}
+.row{background:var(--card);border-radius:var(--r);padding:13px;margin-bottom:10px;box-shadow:var(--sh);display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;grid-row:span 2}
+.av.aldia{background:linear-gradient(135deg,#2bb56a,#1a8a4c)}.av.hoy{background:linear-gradient(135deg,#f2b51d,#d38b00)}.av.atrasado{background:linear-gradient(135deg,#ec5b4a,#c23526)}.av.sininteres{background:linear-gradient(135deg,#9aa8a4,#6f7d79)}.av.pagado{background:#c9d3d0}
+.row .name{font-weight:650;text-decoration:none;font-size:15.5px}
+.row .amt{font-weight:750;white-space:nowrap;text-align:right;font-size:15.5px}
+.row .sub{font-size:12.5px;color:var(--muted);grid-column:2/4;line-height:1.35}
+.row .acts{grid-column:1/4;display:flex;gap:8px;margin-top:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;vertical-align:middle}
+.pill.aldia{background:#ddf4e6;color:#137a3f}.pill.hoy{background:#fff0c7;color:#8a5d00}.pill.atrasado{background:#fde2de;color:#b02b1c}.pill.sininteres{background:#e6ebea;color:#4c5a57}.pill.pagado{background:#e6ebea;color:#4c5a57}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:11px 12px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
+.wa{background:#25d366;color:#053b1c}.wa.off{background:#e3e9e7;color:#7a8885;pointer-events:none}
+.wa small{font-weight:500;opacity:.8}
+.pri{background:var(--brand);color:#fff}.sec{background:#e8eeec;color:var(--ink)}.gold{background:var(--gold);color:#3a2b00}
+.empty{color:var(--muted);font-size:14px;padding:14px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);text-align:center}
+.search{width:100%;padding:13px 14px;border-radius:14px;border:0;box-shadow:var(--sh);font:inherit;margin:16px 0 4px;background:#fff}
+.box{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.box h3{margin:0 0 4px;font-size:16px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14.5px;margin-top:12px}.kv span{color:var(--muted)}
+.prog{height:8px;background:#e6ecea;border-radius:8px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#1f9d55,#7bd389)}
+.hint{font-size:12.5px;color:var(--muted)}
+.tl{margin-top:8px}.tl .it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.link{background:none;color:var(--brand2);padding:2px 0;flex:none;text-decoration:underline;font-size:13px;font-weight:500}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.nav a,.nav button{flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none;padding:6px 0}
+.nav a.on{color:var(--brand)}.nav .ico{font-size:20px;line-height:1}
+.nav .plus{flex:none;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:var(--gold);font-size:30px;margin-top:-26px;box-shadow:0 8px 20px rgba(11,46,47,.35);padding:0}
+.sheet-bg{position:fixed;inset:0;background:rgba(6,20,19,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:f .15s}
+@keyframes f{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:18px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+input,select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--brand2)}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink);font-weight:500}.check input{width:20px;height:20px}
+.err{color:var(--bad);font-size:14px;min-height:18px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{width:100%;margin-bottom:8px;justify-content:flex-start;padding:15px;font-size:15px}
+.btns{display:flex;gap:8px;margin-top:14px}
+.warnchip{font-size:12px;color:#8a5d00;background:#fff4d6;border-radius:10px;padding:8px 10px;margin-top:10px}
+@media(min-width:760px){
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .cols{grid-template-columns:1fr 1fr}
+  .hero{padding:26px 24px 70px}.hero .big b{font-size:38px}
+  .sheet-bg{align-items:center}.sheet{border-radius:24px}
+}
 </style>
 </head>
 <body>
-<div id="app"><main><p class="empty">Cargando…</p></main></div>
+<div id="app"></div>
 <script type="module">
 import { hoyBogota, estadoPrestamo, repartirPago, horarioPermitido, telefonoWa, fechaLarga, mensajeWa, diasEntre } from './calc.js';
 import { leer, accion, descargarRespaldo, restaurar, descargarExcel } from './store.js';
 
 const $app = document.getElementById('app');
-const fmt = n => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+const fmt = n => '$' + new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D = leer(), HOY = hoyBogota();
-const api = async (_ruta, body) => accion(body);
-async function cargar() { D = leer(); HOY = hoyBogota(); pintar(); }
-
+const iniciales = n => String(n).trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
 const ESTADOS = { aldia: 'Al día', hoy: 'Vence hoy', atrasado: 'Atrasado', sininteres: 'Sin interés', pagado: 'Pagado' };
-function excel() {
-  const F = filas().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha));
-  const cli = Object.fromEntries(D.clientes.map(c => [c.id, c]));
-  const pres = Object.fromEntries(D.prestamos.map(p => [p.id, p]));
-  descargarExcel([
-    { nombre: 'Préstamos', filas: [
-      ['Cliente', 'WhatsApp', 'Nota', 'Motivo', 'Fecha préstamo', 'Valor prestado', 'Interés mensual', 'Capital pendiente', 'Interés atrasado', 'Debe en total', 'Estado', 'Próxima fecha'],
-      ...F.map(({ c, p, e }) => [c.nombre, c.telefono || '', c.nota || '', p.motivo || '', p.fecha, Number(p.capital), e.cuota, e.saldoCapital, e.interesPendiente, e.deuda, ESTADOS[e.estado], e.estado === 'pagado' ? '' : e.proximo || ''])
-    ] },
-    { nombre: 'Pagos', filas: [
-      ['Cliente', 'Motivo', 'Fecha', 'Valor', 'A interés', 'A capital', 'Nota'],
-      ...D.pagos.filter(x => pres[x.prestamo_id]).map(x => { const p = pres[x.prestamo_id]; return [cli[p.cliente_id]?.nombre || '', p.motivo || '', x.fecha, Number(x.valor), Number(x.a_interes), Number(x.a_capital), x.inicial ? 'Pagos anteriores al sistema' : (x.nota || '')]; })
-    ] }
-  ]);
-}
-function elegirRespaldo() {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
-  inp.onchange = async () => {
-    const f = inp.files[0]; if (!f) return;
-    const txt = await f.text();
-    const n = D.clientes.length;
-    hoja(`<h3>¿Cargar esta copia?</h3><p class="hint">${n ? `Se reemplazan los ${n} clientes que tienes ahora en este celular por los del archivo.` : 'Se cargan los clientes del archivo.'}</p>${pie('Sí, cargar')}`,
-      async () => restaurar(txt));
-  };
-  inp.click();
-}
+const PESO = { atrasado: 0, hoy: 1, aldia: 2, sininteres: 3, pagado: 4 };
+let D = leer(), HOY = hoyBogota();
+function cargar() { D = leer(); HOY = hoyBogota(); pintar(); }
 
 // Une cada préstamo con su cliente, pagos y estado.
 function filas() {
@@ -103,103 +104,177 @@ function filas() {
 
 function botonWa(c, e) {
   const tel = telefonoWa(c.telefono);
-  if (!tel) return `<a class="btn wa" aria-disabled="true">Sin WhatsApp</a>`;
-  if (!horarioPermitido()) return `<a class="btn wa" aria-disabled="true" title="L-V 7am-7pm, sáb 8am-3pm">Fuera de horario</a>`;
-  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(mensajeWa(c.nombre, e, HOY))}">WhatsApp</a>`;
+  if (!tel) return `<button class="btn wa off" data-editcli="${c.id}" style="pointer-events:auto">＋ Agregar WhatsApp</button>`;
+  const fuera = !horarioPermitido();
+  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(mensajeWa(c.nombre, e, HOY))}">💬 WhatsApp</a>`;
+}
+
+function textoEstado(e) {
+  if (e.estado === 'atrasado') return [fmt(e.interesPendiente), `${e.cuotasAtrasadas} ${e.cuotasAtrasadas === 1 ? 'cuota' : 'cuotas'} sin pagar desde el ${fechaLarga(e.fechaAtraso, true)}`];
+  if (e.estado === 'hoy') return e.cuota ? [fmt(e.interesPendiente), 'Su fecha es hoy'] : [fmt(e.saldoCapital), 'Su fecha es hoy · sin interés'];
+  if (e.estado === 'sininteres') return [fmt(e.saldoCapital), `Sin interés · fecha ${fechaLarga(e.proximo)}`];
+  if (e.estado === 'pagado') return ['Pagado', 'Préstamo cancelado'];
+  return [fmt(e.cuota), `Al día · próxima fecha ${fechaLarga(e.proximo)}`];
 }
 
 function tarjeta(f, conBotones = true) {
-  const { p, c, e } = f;
-  let monto, sub;
-  if (e.estado === 'atrasado') { monto = fmt(e.interesPendiente); sub = `${e.cuotasAtrasadas} ${e.cuotasAtrasadas === 1 ? 'cuota' : 'cuotas'} desde el ${fechaLarga(e.fechaAtraso, true)}`; }
-  else if (e.estado === 'hoy') { monto = fmt(e.cuota > 0 ? e.interesPendiente : 0); sub = e.cuota > 0 ? 'Vence hoy' : `Sin interés · saldo ${fmt(e.saldoCapital)}`; if (!e.cuota) monto = fmt(e.saldoCapital); }
-  else if (e.estado === 'sininteres') { monto = fmt(e.saldoCapital); sub = `Sin interés · fecha ${fechaLarga(e.proximo)}`; }
-  else if (e.estado === 'pagado') { monto = 'Pagado'; sub = 'Préstamo cancelado'; }
-  else { monto = fmt(e.cuota); sub = `Al día · próximo ${fechaLarga(e.proximo)}`; }
-  return `<div class="row ${e.estado}">
-    <div class="top"><a class="name" href="#/c/${c.id}">${esc(c.nombre)}</a><span class="amt">${monto}</span></div>
-    <div class="sub">${sub}${p.motivo ? ' · ' + esc(p.motivo) : ''} · prestó ${fmt(p.capital)}</div>
-    ${conBotones && e.estado !== 'pagado' ? `<div class="btns">${botonWa(c, e)}<button class="sec" data-pago="${p.id}">Registrar pago</button></div>` : ''}
+  const { p, c, e } = f, [monto, sub] = textoEstado(e);
+  return `<div class="row">
+    <div class="av ${e.estado}">${esc(iniciales(c.nombre))}</div>
+    <a class="name" href="#/c/${c.id}">${esc(c.nombre)}</a><span class="amt">${monto}</span>
+    <div class="sub">${sub}<br>${fmt(p.capital)}${p.motivo ? ' · ' + esc(p.motivo) : ''}</div>
+    ${conBotones && e.estado !== 'pagado' ? `<div class="acts">${botonWa(c, e)}<button class="sec" data-pago="${p.id}">Registrar pago</button></div>` : ''}
   </div>`;
 }
 
+const seccion = (titulo, lista, vacio, botones = true) =>
+  `<section><h2>${titulo}<span class="n">${lista.length}</span></h2>${lista.map(f => tarjeta(f, botones)).join('') || `<div class="empty">${vacio}</div>`}</section>`;
+
+function nav(activo) {
+  const t = (h, ico, txt, k) => `<a href="${h}" class="${activo === k ? 'on' : ''}"><span class="ico">${ico}</span>${txt}</a>`;
+  return `<nav class="nav">${t('#/', '🏠', 'Inicio', 'inicio')}${t('#/clientes', '👥', 'Clientes', 'clientes')}<button class="plus" id="fab" aria-label="Agregar">+</button>${t('#/cobros', '📅', 'Cobros', 'cobros')}${t('#/datos', '💾', 'Mis datos', 'datos')}</nav>`;
+}
+
+function totales() {
+  const F = filas(), A = F.filter(f => f.e.estado !== 'pagado');
+  const capCalle = A.reduce((s, f) => s + f.e.saldoCapital, 0);
+  const capAtr = A.filter(f => f.e.estado === 'atrasado').reduce((s, f) => s + f.e.saldoCapital, 0);
+  const capSin = A.filter(f => f.e.estado === 'sininteres' || (f.e.estado === 'hoy' && !f.e.cuota)).reduce((s, f) => s + f.e.saldoCapital, 0);
+  return { F, A, capCalle, capAtr, capSin, capOk: capCalle - capAtr - capSin,
+    intMes: A.reduce((s, f) => s + f.e.cuota, 0),
+    atrasado: A.reduce((s, f) => s + f.e.interesPendiente, 0),
+    cobradoMes: D.pagos.filter(x => !x.inicial && x.fecha.startsWith(HOY.slice(0, 7))).reduce((s, x) => s + Number(x.valor), 0) };
+}
+
+function hero(T, extra = '') {
+  const pct = v => T.capCalle ? (v / T.capCalle * 100).toFixed(1) : 0;
+  return `<div class="hero"><div class="wrap">
+    <div class="top"><div><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></div></div>
+    <div class="big"><span>Capital prestado en la calle</span><b>${fmt(T.capCalle)}</b></div>
+    <div class="bar"><i style="width:${pct(T.capOk)}%;background:#7bd389"></i><i style="width:${pct(T.capAtr)}%;background:#ff8a7a"></i><i style="width:${pct(T.capSin)}%;background:#c8d3d0"></i></div>
+    <div class="legend"><span><em style="background:#7bd389"></em>Al día ${fmt(T.capOk)}</span><span><em style="background:#ff8a7a"></em>Atrasado ${fmt(T.capAtr)}</span><span><em style="background:#c8d3d0"></em>Sin interés ${fmt(T.capSin)}</span></div>
+    ${extra}</div></div>`;
+}
+
+function kpis(T, clientes) {
+  const k = (ic, bg, t, v, col = '') => `<div class="kpi"><div class="ic" style="background:${bg}">${ic}</div><span>${t}</span><b style="${col}">${v}</b></div>`;
+  return `<div class="kpis">
+    ${k('📈', '#e3f4ea', 'Interés que entra al mes', fmt(T.intMes))}
+    ${k('⏰', '#fde6e2', 'Intereses atrasados', fmt(T.atrasado), 'color:var(--bad)')}
+    ${k('✅', '#fff2cf', 'Cobrado este mes', fmt(T.cobradoMes))}
+    ${k('👥', '#e4ecf7', 'Clientes activos', clientes)}
+  </div>`;
+}
+
+function avisoRespaldo() {
+  if (D.respaldo && diasEntre(D.respaldo, HOY) < 7) return '';
+  return `<div class="box" style="margin-top:14px;border:1.5px solid #f2d27a"><h3>💾 Haz tu copia de seguridad</h3>
+    <p class="hint" style="margin:4px 0 0">${D.respaldo ? 'Tu última copia fue el ' + fechaLarga(D.respaldo, true) + '.' : 'Aún no has hecho ninguna.'} Guárdala en tu Drive o en tu WhatsApp por si cambias de celular.</p>
+    <div class="btns"><button class="gold" data-respaldo>Descargar copia</button></div></div>`;
+}
+
+function pintarVacio() {
+  $app.innerHTML = `<div class="hero"><div class="wrap"><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></div></div>
+    <main><div class="box" style="text-align:center;padding:26px 18px"><div style="font-size:40px">📂</div><h3>Bienvenido</h3>
+    <p class="hint">Carga tu archivo de clientes (.json) una sola vez. Después todo se guarda solo en este navegador.</p>
+    <div class="btns"><button class="pri" data-restaurar>Cargar mis clientes</button></div>
+    <div class="btns"><button class="sec" data-m="cliente">Empezar desde cero</button></div></div></main>`;
+}
+
 function pintarInicio() {
-  const F = filas(), activos = F.filter(f => f.e.estado !== 'pagado');
-  const mes = HOY.slice(0, 7);
-  const cobradoMes = D.pagos.filter(x => !x.inicial && x.fecha.startsWith(mes)).reduce((s, x) => s + Number(x.valor), 0);
-  const capCalle = activos.reduce((s, f) => s + f.e.saldoCapital, 0);
-  const intMes = activos.reduce((s, f) => s + f.e.cuota, 0);
-  const atrasado = activos.reduce((s, f) => s + f.e.interesPendiente, 0);
-  const hoy = activos.filter(f => f.e.estado === 'hoy');
-  const atr = activos.filter(f => f.e.estado === 'atrasado').sort((a, b) => b.e.interesPendiente - a.e.interesPendiente);
-  const prox = activos.filter(f => ['aldia', 'sininteres'].includes(f.e.estado) && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const T = totales();
+  const hoy = T.A.filter(f => f.e.estado === 'hoy');
+  const atr = T.A.filter(f => f.e.estado === 'atrasado').sort((a, b) => b.e.interesPendiente - a.e.interesPendiente);
+  const prox = T.A.filter(f => ['aldia', 'sininteres'].includes(f.e.estado) && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const activos = new Set(T.A.map(f => f.c.id)).size;
+  $app.innerHTML = hero(T) + `<main>${kpis(T, activos)}${avisoRespaldo()}
+    <div class="cols"><div>${seccion('🔔 Cobrar hoy', hoy, 'Nadie tiene fecha hoy.')}${seccion('🗓️ Próximos 7 días', prox, 'Nada en los próximos 7 días.', false)}</div>
+    <div>${seccion('⚠️ Atrasados', atr, 'Nadie atrasado. 🎉')}</div></div>
+    ${!horarioPermitido() ? '<div class="warnchip">Ahora estás fuera del horario de cobro de la Ley 2300 (L-V 7am-7pm, sábados 8am-3pm). Puedes abrir WhatsApp, pero mejor envía el mensaje dentro del horario.</div>' : ''}
+  </main>${nav('inicio')}`;
+}
+
+function pintarClientes() {
+  const T = totales();
   const porAnio = {};
-  F.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
-  if (!D.clientes.length) {
-    $app.innerHTML = `<header><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></header><main>
-      <div class="box"><b>Aún no hay clientes en este celular.</b><p class="hint">Si tienes una copia de seguridad (archivo .json), cárgala. Si no, crea tu primer cliente con el botón +.</p>
-      <div class="btns"><button class="pri" data-restaurar>📂 Cargar copia de seguridad</button></div></div>
-    </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
-    return;
-  }
-  const sinRespaldo = !D.respaldo || diasEntre(D.respaldo, HOY) >= 7;
-  $app.innerHTML = `<header><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></header><main>
-    ${sinRespaldo ? `<div class="box" style="border-color:var(--warn)"><b>Haz tu copia de seguridad</b><p class="hint">Los datos viven solo en este celular. ${D.respaldo ? 'Tu última copia fue el ' + fechaLarga(D.respaldo, true) + '.' : 'Aún no has hecho ninguna.'} Guárdala en tu Drive o WhatsApp.</p><div class="btns"><button class="pri" data-respaldo>💾 Descargar copia</button></div></div>` : ''}
-    <div class="grid">
-      <div class="kpi"><span>Capital en la calle</span><b>${fmt(capCalle)}</b></div>
-      <div class="kpi"><span>Interés al mes</span><b>${fmt(intMes)}</b></div>
-      <div class="kpi bad"><span>Atrasado por cobrar</span><b>${fmt(atrasado)}</b></div>
-      <div class="kpi"><span>Cobrado este mes</span><b>${fmt(cobradoMes)}</b></div>
-    </div>
-    <h2>Cobrar hoy (${hoy.length})</h2>${hoy.map(f => tarjeta(f)).join('') || '<p class="empty">Nadie vence hoy.</p>'}
-    <h2>Atrasados (${atr.length})</h2>${atr.map(f => tarjeta(f)).join('') || '<p class="empty">Nadie atrasado. 🎉</p>'}
-    <h2>Próximos 7 días (${prox.length})</h2>${prox.map(f => tarjeta(f, false)).join('') || '<p class="empty">Nada en los próximos 7 días.</p>'}
-    <h2>Todos los clientes</h2>
-    <input class="search" id="buscar" placeholder="Buscar cliente…" autocomplete="off">
-    <div id="lista">${Object.keys(porAnio).map(y => `<h2 data-anio>${y}</h2>${porAnio[y].map(f => tarjeta(f, false)).join('')}`).join('')}</div>
-    ${!horarioPermitido() ? '<p class="hint">WhatsApp de cobro disponible L-V 7am-7pm y sábados 8am-3pm (Ley 2300 de 2023).</p>' : ''}
-  </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
+  T.F.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
+  $app.innerHTML = `<div class="hero" style="padding-bottom:30px"><div class="wrap"><h1>Clientes</h1><small>${D.clientes.length} clientes · ${D.prestamos.length} préstamos · del más antiguo al más reciente</small></div></div>
+    <main style="margin-top:0"><input class="search" id="buscar" placeholder="🔍 Buscar por nombre, motivo o teléfono…" autocomplete="off">
+    <div id="lista">${Object.keys(porAnio).map(y => `<section data-anio><h2>${y}<span class="n">${porAnio[y].length}</span></h2><div class="cols">${porAnio[y].map(f => `<div data-q="${esc((f.c.nombre + ' ' + (f.p.motivo || '') + ' ' + (f.c.telefono || '') + ' ' + (f.c.nota || '')).toLowerCase())}">${tarjeta(f, false)}</div>`).join('')}</div></section>`).join('')}</div>
+  </main>${nav('clientes')}`;
   document.getElementById('buscar').oninput = ev => {
     const q = ev.target.value.toLowerCase().trim();
-    document.querySelectorAll('#lista .row').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none');
-    document.querySelectorAll('#lista [data-anio]').forEach(h => h.style.display = q ? 'none' : '');
+    document.querySelectorAll('#lista [data-q]').forEach(r => r.style.display = r.dataset.q.includes(q) ? '' : 'none');
+    document.querySelectorAll('#lista [data-anio]').forEach(s => s.style.display = [...s.querySelectorAll('[data-q]')].some(r => r.style.display !== 'none') ? '' : 'none');
   };
+}
+
+function pintarCobros() {
+  const T = totales();
+  const lista = T.A.filter(f => f.e.proximo).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const meses = {};
+  lista.forEach(f => (meses[f.e.proximo.slice(0, 7)] ||= []).push(f));
+  const nombreMes = k => { const [y, m] = k.split('-'); return fechaLarga(`${y}-${m}-01`, true).replace(/^1 de /, ''); };
+  $app.innerHTML = `<div class="hero" style="padding-bottom:30px"><div class="wrap"><h1>Calendario de cobros</h1><small>Próxima fecha de cada préstamo (los atrasados primero)</small></div></div>
+    <main style="margin-top:0">${Object.keys(meses).map(k => `<section><h2>${nombreMes(k)}<span class="n">${meses[k].length}</span></h2><div class="cols">${meses[k].map(f => tarjeta(f)).join('')}</div></section>`).join('') || '<div class="empty" style="margin-top:16px">No hay cobros pendientes.</div>'}
+  </main>${nav('cobros')}`;
+}
+
+function pintarDatos() {
+  $app.innerHTML = `<div class="hero" style="padding-bottom:30px"><div class="wrap"><h1>Mis datos</h1><small>Todo se guarda solo en este navegador</small></div></div>
+    <main style="margin-top:0;padding-top:16px">
+    <div class="box"><h3>📊 Excel actualizado</h3><p class="hint">Descarga un Excel con todos los préstamos y todos los pagos, con los cálculos al día de hoy.</p><div class="btns"><button class="pri" data-m="excel">Descargar Excel</button></div></div>
+    <div class="box"><h3>💾 Copia de seguridad</h3><p class="hint">${D.respaldo ? 'Última copia: ' + fechaLarga(D.respaldo, true) + '.' : 'Aún no has hecho ninguna copia.'} Te sirve para pasar tus datos a otro celular o recuperarlos si borras el navegador.</p>
+      <div class="btns"><button class="gold" data-respaldo>Descargar copia</button><button class="sec" data-restaurar>Cargar copia</button></div></div>
+    <div class="box"><h3>ℹ️ Cómo se guardan</h3><p class="hint">Cada pago, cliente o préstamo se guarda al instante en este navegador. Úsalo siempre en el mismo celular y agrégalo a la pantalla de inicio. No uses modo incógnito.</p></div>
+  </main>${nav('datos')}`;
 }
 
 function pintarCliente(id) {
   const c = D.clientes.find(x => x.id === id);
-  if (!c) { location.hash = ''; return; }
-  const F = filas().filter(f => f.c.id === id);
+  if (!c) { location.hash = '#/'; return; }
+  const F = filas().filter(f => f.c.id === id).sort((a, b) => PESO[a.e.estado] - PESO[b.e.estado]);
   const total = F.reduce((s, f) => s + f.e.deuda, 0);
-  $app.innerHTML = `<header><a class="back" href="#">‹ Inicio</a><h1>${esc(c.nombre)}</h1>
-    <small>${c.telefono ? esc(c.telefono) : 'Sin teléfono'}${c.nota ? ' · ' + esc(c.nota) : ''}</small></header><main>
-    <div class="box"><div class="kv"><span>Debe en total</span><b>${fmt(total)}</b></div>
-      <div class="btns"><button class="sec" data-editcli="${c.id}">Editar datos</button><button class="sec" data-nuevopres="${c.id}">Nuevo préstamo</button></div></div>
-    ${F.map(f => {
-      const { p, e, pagos } = f;
-      return `<div class="box"><div><b>Préstamo de ${fmt(p.capital)}</b><span class="tag ${e.estado}">${{ aldia: 'Al día', hoy: 'Vence hoy', atrasado: 'Atrasado', sininteres: 'Sin interés', pagado: 'Pagado' }[e.estado]}</span></div>
-        <p class="sub" style="margin:6px 0 10px">Motivo: ${p.motivo ? esc(p.motivo) : '<i>sin motivo</i>'} <button class="link" data-editpres="${p.id}">editar</button></p>
+  const peor = F[0]?.e.estado || 'aldia';
+  const tel = telefonoWa(c.telefono);
+  $app.innerHTML = `<div class="hero"><div class="wrap">
+    <a class="back" href="#/clientes">‹ Clientes</a>
+    <div style="display:flex;gap:14px;align-items:center"><div class="av ${peor}" style="width:56px;height:56px;font-size:19px;border:2px solid rgba(255,255,255,.4)">${esc(iniciales(c.nombre))}</div>
+      <div><h1>${esc(c.nombre)}</h1><small>${c.telefono ? esc(c.telefono) : 'Sin teléfono'}${c.nota ? ' · ' + esc(c.nota) : ''}</small></div></div>
+    <div class="big"><span>Debe en total (capital + intereses atrasados)</span><b>${fmt(total)}</b></div>
+  </div></div><main>
+    <div class="box"><div class="btns" style="margin-top:0">${tel ? `<a class="btn sec" href="tel:+${tel}">📞 Llamar</a>` : ''}<button class="sec" data-editcli="${c.id}">✏️ Editar datos</button><button class="sec" data-nuevopres="${c.id}">➕ Préstamo</button></div></div>
+    <div class="cols">${F.map(({ p, e, pagos }) => {
+      const pagadoCap = Number(p.capital) ? Math.min(100, e.capPagado / Number(p.capital) * 100) : 0;
+      return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Préstamo de ${fmt(p.capital)}</h3><span class="pill ${e.estado}">${ESTADOS[e.estado]}</span></div>
+        <p class="hint" style="margin:6px 0 0">📝 Motivo: ${p.motivo ? `<b style="color:var(--ink)">${esc(p.motivo)}</b>` : '<i>sin motivo</i>'} <button class="link" data-editpres="${p.id}">editar</button></p>
         <div class="kv">
           <span>Fecha del préstamo</span><b>${fechaLarga(p.fecha, true)}</b>
-          <span>Interés mensual</span><b>${e.cuota ? fmt(e.cuota) + ' (10%)' : 'No paga'}</b>
+          <span>Interés mensual</span><b>${e.cuota ? fmt(e.cuota) + ' (10%)' : 'No paga interés'}</b>
           <span>Capital pendiente</span><b>${fmt(e.saldoCapital)}</b>
-          ${e.cuota ? `<span>Interés atrasado</span><b>${fmt(e.interesPendiente)}</b>` : ''}
+          ${e.cuota ? `<span>Intereses atrasados</span><b style="color:${e.interesPendiente ? 'var(--bad)' : 'inherit'}">${fmt(e.interesPendiente)}</b>` : ''}
           ${e.proximo && e.estado !== 'pagado' ? `<span>${e.estado === 'atrasado' ? 'Atrasado desde' : 'Próxima fecha'}</span><b>${fechaLarga(e.proximo, true)}</b>` : ''}
-          <span>Total pagado</span><b>${fmt(e.intPagado + e.capPagado)}</b>
+          <span>Total que ha pagado</span><b>${fmt(e.intPagado + e.capPagado)}</b>
         </div>
+        <div class="prog"><i style="width:${pagadoCap}%"></i></div><p class="hint" style="margin:6px 0 0">Capital abonado: ${fmt(e.capPagado)} de ${fmt(p.capital)}</p>
         ${e.estado !== 'pagado' ? `<div class="btns">${botonWa(c, e)}<button class="pri" data-pago="${p.id}">Registrar pago</button></div>` : ''}
-        <h2 style="margin-top:16px">Pagos</h2>
-        ${pagos.map(x => `<div class="pago"><span>${fechaLarga(x.fecha, true)}${x.inicial ? ' · antes del sistema' : ''}<br><small class="hint">Interés ${fmt(x.a_interes)} · Capital ${fmt(x.a_capital)}${x.nota && !x.inicial ? ' · ' + esc(x.nota) : ''}</small></span>
-          <span style="text-align:right"><b>${fmt(x.valor)}</b><br>${x.inicial ? '' : `<button class="link" data-borrarpago="${x.id}">borrar</button>`}</span></div>`).join('') || '<p class="empty">Aún no hay pagos.</p>'}
+        <div class="tl"><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px">Historial de pagos</h2>
+        ${pagos.map(x => `<div class="it"><span>${x.inicial ? 'Pagos antes del sistema' : fechaLarga(x.fecha, true)}<br><small class="hint">Interés ${fmt(x.a_interes)} · Capital ${fmt(x.a_capital)}${x.nota && !x.inicial ? ' · ' + esc(x.nota) : ''}</small></span>
+          <span style="text-align:right"><b>${fmt(x.valor)}</b><br>${x.inicial ? '' : `<button class="link" data-borrarpago="${x.id}">borrar</button>`}</span></div>`).join('') || '<p class="hint">Aún no hay pagos.</p>'}</div>
       </div>`;
-    }).join('')}
-  </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
+    }).join('')}</div>
+  </main>${nav('clientes')}`;
 }
 
 function pintar() {
-  const m = location.hash.match(/^#\/c\/(.+)$/);
-  m ? pintarCliente(m[1]) : pintarInicio();
-  window.scrollTo(0, 0);
+  if (!D.clientes.length) return pintarVacio();
+  const h = location.hash;
+  const m = h.match(/^#\/c\/(.+)$/);
+  if (m) pintarCliente(m[1]);
+  else if (h === '#/clientes') pintarClientes();
+  else if (h === '#/cobros') pintarCobros();
+  else if (h === '#/datos') pintarDatos();
+  else pintarInicio();
 }
 
 // ---------- Formularios ----------
@@ -210,12 +285,12 @@ function hoja(html, onSubmit) {
   document.body.appendChild(bg);
   const form = bg.querySelector('form'), err = bg.querySelector('.err');
   const cerrar = () => bg.remove();
-  bg.addEventListener('click', ev => { if (ev.target === bg || ev.target.dataset.cerrar !== undefined) cerrar(); });
+  bg.addEventListener('click', ev => { if (ev.target === bg || ev.target.closest('[data-cerrar]')) cerrar(); });
   if (onSubmit) form.onsubmit = async ev => {
     ev.preventDefault();
     const btn = form.querySelector('[type=submit]');
     btn.disabled = true; err.textContent = '';
-    try { await onSubmit(new FormData(form), form); cerrar(); await cargar(); }
+    try { await onSubmit(new FormData(form), form); cerrar(); cargar(); }
     catch (e) { err.textContent = e.message; btn.disabled = false; }
   };
   return form;
@@ -233,38 +308,38 @@ function formCliente(c) {
     <label>Nombre</label><input name="nombre" required maxlength="120" value="${esc(c?.nombre ?? '')}">
     <label>WhatsApp</label><input name="telefono" inputmode="tel" maxlength="30" value="${esc(c?.telefono ?? '')}" placeholder="3001234567">
     <label>Nota (opcional)</label><input name="nota" maxlength="300" value="${esc(c?.nota ?? '')}" placeholder="Ej: amiga de Jenny">
-    ${c ? '' : '<h3 style="margin-top:18px">Préstamo</h3>' + camposPrestamo()}
+    ${c ? '' : '<h3 style="margin-top:20px">Préstamo</h3>' + camposPrestamo()}
     ${pie('Guardar')}`, async fd => {
       const base = { nombre: fd.get('nombre'), telefono: fd.get('telefono'), nota: fd.get('nota') };
-      if (c) await api('accion', { accion: 'editar_cliente', id: c.id, ...base });
-      else await api('accion', { accion: 'crear_cliente', ...base, prestamo: datosPrestamo(fd) });
+      if (c) accion({ accion: 'editar_cliente', id: c.id, ...base });
+      else accion({ accion: 'crear_cliente', ...base, prestamo: datosPrestamo(fd) });
     });
 }
 
 function formPrestamo(clienteId, p) {
-  const opts = D.clientes.map(c => `<option value="${c.id}" ${c.id === clienteId ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
+  const opts = D.clientes.slice().sort((a, b) => a.nombre.localeCompare(b.nombre)).map(c => `<option value="${c.id}" ${c.id === clienteId ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
   hoja(`<h3>${p ? 'Editar préstamo' : 'Nuevo préstamo'}</h3>
     ${p ? '' : `<label>Cliente</label><select name="cliente_id" required><option value="">Elige…</option>${opts}</select>`}
     ${camposPrestamo(p)}${pie('Guardar')}`, async fd => {
-      if (p) await api('accion', { accion: 'editar_prestamo', id: p.id, ...datosPrestamo(fd) });
-      else await api('accion', { accion: 'crear_prestamo', cliente_id: fd.get('cliente_id'), ...datosPrestamo(fd) });
+      if (p) accion({ accion: 'editar_prestamo', id: p.id, ...datosPrestamo(fd) });
+      else accion({ accion: 'crear_prestamo', cliente_id: fd.get('cliente_id'), ...datosPrestamo(fd) });
     });
 }
 
 function formPago(prestamoId) {
-  const F = filas().filter(f => f.e.estado !== 'pagado');
+  const F = filas().filter(f => f.e.estado !== 'pagado').sort((a, b) => a.c.nombre.localeCompare(b.c.nombre));
   const opts = F.map(f => `<option value="${f.p.id}" ${f.p.id === prestamoId ? 'selected' : ''}>${esc(f.c.nombre)} · ${fmt(f.p.capital)}${f.p.motivo ? ' · ' + esc(f.p.motivo) : ''}</option>`).join('');
-  const form = hoja(`<h3>Registrar pago</h3>
+  const form = hoja(`<h3>💵 Registrar pago</h3>
     <label>Préstamo</label><select name="prestamo_id" required><option value="">Elige…</option>${opts}</select>
     <p class="hint" id="info"></p>
     <label>Valor recibido</label><input name="valor" inputmode="numeric" required placeholder="Ej: 45000">
-    <div class="grid"><div><label>A interés</label><input name="a_interes" inputmode="numeric"></div><div><label>A capital</label><input name="a_capital" inputmode="numeric"></div></div>
+    <div class="row2"><div><label>A interés</label><input name="a_interes" inputmode="numeric"></div><div><label>A capital</label><input name="a_capital" inputmode="numeric"></div></div>
     <p class="hint">Se reparte solo: primero el interés y lo que sobre va al capital. Puedes cambiarlo.</p>
     <label>Fecha</label><input name="fecha" type="date" required value="${HOY}">
     <label>Nota (opcional)</label><input name="nota" maxlength="300">
     ${pie('Guardar pago')}`, async fd => {
       const n = k => Number(String(fd.get(k) || '0').replace(/\D/g, ''));
-      await api('accion', { accion: 'crear_pago', prestamo_id: fd.get('prestamo_id'), valor: n('valor'), a_interes: n('a_interes'), a_capital: n('a_capital'), fecha: fd.get('fecha'), nota: fd.get('nota') });
+      accion({ accion: 'crear_pago', prestamo_id: fd.get('prestamo_id'), valor: n('valor'), a_interes: n('a_interes'), a_capital: n('a_capital'), fecha: fd.get('fecha'), nota: fd.get('nota') });
     });
   const sel = form.prestamo_id, val = form.valor;
   const actual = () => F.find(f => f.p.id === sel.value);
@@ -275,7 +350,7 @@ function formPago(prestamoId) {
   };
   const info = () => {
     const f = actual();
-    form.querySelector('#info').textContent = f ? `Interés pendiente ${fmt(f.e.interesPendiente)} · cuota ${fmt(f.e.cuota)} · capital ${fmt(f.e.saldoCapital)}` : '';
+    form.querySelector('#info').textContent = f ? `Intereses atrasados ${fmt(f.e.interesPendiente)} · cuota ${fmt(f.e.cuota)} · capital ${fmt(f.e.saldoCapital)}` : '';
     if (f && !val.value) val.value = f.e.interesPendiente || f.e.cuota || '';
     repartir();
   };
@@ -286,30 +361,53 @@ function formPago(prestamoId) {
 }
 
 function menu() {
-  const bg = hoja(`<h3>¿Qué quieres registrar?</h3><div class="menu">
+  hoja(`<h3>¿Qué quieres registrar?</h3><div class="menu" style="margin-top:12px">
     <button type="button" class="pri" data-m="pago">💵 Un pago</button>
     <button type="button" class="sec" data-m="prestamo">📄 Un préstamo nuevo</button>
-    <button type="button" class="sec" data-m="cliente">👤 Un cliente nuevo</button>
-    <h3 style="margin-top:16px">Mis datos</h3>
-    <button type="button" class="sec" data-m="excel">📊 Descargar Excel</button>
-    <button type="button" class="sec" data-m="respaldo">💾 Descargar copia de seguridad</button>
-    <button type="button" class="sec" data-m="restaurar">📂 Cargar copia de seguridad</button></div>
+    <button type="button" class="sec" data-m="cliente">👤 Un cliente nuevo</button></div>
     <button type="button" class="sec" data-cerrar style="width:100%">Cancelar</button>`);
-  bg.addEventListener('click', ev => {
-    const m = ev.target.dataset.m; if (!m) return;
-    bg.parentElement.remove();
-    const cid = (location.hash.match(/^#\/c\/(.+)$/) || [])[1];
+}
+
+function excel() {
+  const F = filas().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha));
+  const cli = Object.fromEntries(D.clientes.map(c => [c.id, c]));
+  const pres = Object.fromEntries(D.prestamos.map(p => [p.id, p]));
+  descargarExcel([
+    { nombre: 'Préstamos', filas: [
+      ['Cliente', 'WhatsApp', 'Nota', 'Motivo', 'Fecha préstamo', 'Valor prestado', 'Interés mensual', 'Capital pendiente', 'Interés atrasado', 'Debe en total', 'Estado', 'Próxima fecha'],
+      ...F.map(({ c, p, e }) => [c.nombre, c.telefono || '', c.nota || '', p.motivo || '', p.fecha, Number(p.capital), e.cuota, e.saldoCapital, e.interesPendiente, e.deuda, ESTADOS[e.estado], e.estado === 'pagado' ? '' : e.proximo || ''])
+    ] },
+    { nombre: 'Pagos', filas: [
+      ['Cliente', 'Motivo', 'Fecha', 'Valor', 'A interés', 'A capital', 'Nota'],
+      ...D.pagos.filter(x => pres[x.prestamo_id]).map(x => { const p = pres[x.prestamo_id]; return [cli[p.cliente_id]?.nombre || '', p.motivo || '', x.fecha, Number(x.valor), Number(x.a_interes), Number(x.a_capital), x.inicial ? 'Pagos anteriores al sistema' : (x.nota || '')]; })
+    ] }
+  ]);
+}
+
+function elegirRespaldo() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    const txt = await f.text(), n = D.clientes.length;
+    hoja(`<h3>¿Cargar este archivo?</h3><p class="hint">${n ? `Se reemplazan los ${n} clientes que tienes ahora por los del archivo.` : 'Se cargan los clientes del archivo.'}</p>${pie('Sí, cargar')}`,
+      async () => restaurar(txt));
+  };
+  inp.click();
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button, a'); if (!t) return;
+  const sheet = t.closest('.sheet-bg');
+  const cid = (location.hash.match(/^#\/c\/(.+)$/) || [])[1];
+  if (t.dataset.m) {
+    sheet?.remove();
+    const m = t.dataset.m;
     if (m === 'pago') formPago(cid && filas().find(f => f.c.id === cid && f.e.estado !== 'pagado')?.p.id);
     if (m === 'prestamo') formPrestamo(cid);
     if (m === 'cliente') formCliente();
     if (m === 'excel') excel();
-    if (m === 'respaldo') { descargarRespaldo(); cargar(); }
-    if (m === 'restaurar') elegirRespaldo();
-  });
-}
-
-document.addEventListener('click', async ev => {
-  const t = ev.target.closest('button, a'); if (!t) return;
+    return;
+  }
   if (t.id === 'fab') return menu();
   if (t.dataset.respaldo !== undefined) { descargarRespaldo(); return cargar(); }
   if (t.dataset.restaurar !== undefined) return elegirRespaldo();
@@ -317,14 +415,11 @@ document.addEventListener('click', async ev => {
   if (t.dataset.editcli) return formCliente(D.clientes.find(c => c.id === t.dataset.editcli));
   if (t.dataset.nuevopres) return formPrestamo(t.dataset.nuevopres);
   if (t.dataset.editpres) return formPrestamo(null, D.prestamos.find(p => p.id === t.dataset.editpres));
-  if (t.dataset.borrarpago) {
-    const ok = hoja(`<h3>¿Borrar este pago?</h3><p class="hint">Úsalo solo si lo registraste por error.</p>${pie('Sí, borrar')}`,
-      async () => api('accion', { accion: 'borrar_pago', id: t.dataset.borrarpago }));
-    return ok;
-  }
+  if (t.dataset.borrarpago) return hoja(`<h3>¿Borrar este pago?</h3><p class="hint">Úsalo solo si lo registraste por error.</p>${pie('Sí, borrar')}`,
+    async () => accion({ accion: 'borrar_pago', id: t.dataset.borrarpago }));
 });
-window.addEventListener('hashchange', pintar);
-cargar();
+window.addEventListener('hashchange', () => { pintar(); window.scrollTo(0, 0); });
+pintar();
 </script>
 </body>
 </html>
