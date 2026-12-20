@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f3d3e">
+<title>Cobros</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#14201f;--muted:#5d6b69;--brand:#0f3d3e;--ok:#1f8a4c;--warn:#c98a00;--bad:#c0392b;--line:#e3e8e6;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;padding-bottom:110px}
+header{background:var(--brand);color:#fff;padding:16px 16px 18px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px}header small{opacity:.8}
+.back{color:#fff;text-decoration:none;font-size:15px;display:inline-block;margin-bottom:6px}
+main{padding:14px;max-width:640px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border-radius:var(--r);padding:12px;border:1px solid var(--line)}
+.kpi b{display:block;font-size:19px;margin-top:4px}.kpi span{font-size:13px;color:var(--muted)}
+.kpi.bad b{color:var(--bad)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:22px 4px 8px}
+.row{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.row.hoy{border-left-color:var(--warn)}.row.atrasado{border-left-color:var(--bad)}.row.sininteres{border-left-color:#7a8a88}.row.pagado{opacity:.6}
+.row .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row .name{font-weight:600;text-decoration:none;color:inherit}
+.row .amt{font-weight:700;white-space:nowrap}
+.row .sub{font-size:13px;color:var(--muted);margin-top:3px}
+.btns{display:flex;gap:8px;margin-top:10px}
+button,.btn{font:inherit;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;flex:1;text-align:center;text-decoration:none;display:inline-block}
+.wa{background:#25d366;color:#05371b;font-weight:600}.wa[aria-disabled=true]{background:#dfe6e3;color:#6f7d7a;pointer-events:none}
+.pri{background:var(--brand);color:#fff;font-weight:600}.sec{background:#e7eeec;color:var(--ink)}
+.empty{color:var(--muted);font-size:14px;padding:4px 6px}
+.search{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--brand);color:#fff;font-size:34px;line-height:62px;padding:0;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:10}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--ink)}.check input{width:auto}
+.err{color:var(--bad);font-size:14px;min-height:18px;margin-top:8px}
+.hint{font-size:13px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}.kv span{color:var(--muted)}
+.pago{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#e7eeec;margin-left:6px}
+.tag.atrasado{background:#fbe3e0;color:var(--bad)}.tag.hoy{background:#fff1cc;color:#8a5f00}.tag.aldia{background:#dff3e6;color:var(--ok)}
+.menu button{display:block;width:100%;margin-bottom:8px;text-align:left;padding:15px}
+.link{background:none;color:var(--brand);padding:4px 0;flex:none;text-decoration:underline;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"><main><p class="empty">Cargando…</p></main></div>
+<script type="module">
+import { hoyBogota, estadoPrestamo, repartirPago, horarioPermitido, telefonoWa, fechaLarga, mensajeWa, diasEntre } from './calc.js';
+
+// Clave del enlace privado: llega como ?k=... la primera vez y queda guardada en este celular.
+const qs = new URLSearchParams(location.search);
+if (qs.get('k')) { localStorage.setItem('clave', qs.get('k')); history.replaceState(null, '', location.pathname + location.hash); }
+const CLAVE = localStorage.getItem('clave') || '';
+
+const $app = document.getElementById('app');
+const fmt = n => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let D = { clientes: [], prestamos: [], pagos: [] }, HOY = hoyBogota();
+
+async function api(ruta, body) {
+  const r = await fetch('/api/' + ruta, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'x-clave': CLAVE, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
+  return j;
+}
+
+async function cargar() {
+  try { D = await api('datos'); HOY = hoyBogota(); pintar(); }
+  catch (e) {
+    $app.innerHTML = `<header><h1>Cobros</h1></header><main><div class="box">${e.message === 'Enlace no válido'
+      ? 'Abre la página desde tu enlace privado (el que termina en <b>?k=…</b>).'
+      : 'No se pudo cargar: ' + esc(e.message)}</div></main>`;
+  }
+}
+
+// Une cada préstamo con su cliente, pagos y estado.
+function filas() {
+  const cli = Object.fromEntries(D.clientes.map(c => [c.id, c]));
+  return D.prestamos.map(p => {
+    const pagos = D.pagos.filter(x => x.prestamo_id === p.id);
+    return { p, c: cli[p.cliente_id], pagos, e: estadoPrestamo(p, pagos, HOY) };
+  }).filter(f => f.c);
+}
+
+function botonWa(c, e) {
+  const tel = telefonoWa(c.telefono);
+  if (!tel) return `<a class="btn wa" aria-disabled="true">Sin WhatsApp</a>`;
+  if (!horarioPermitido()) return `<a class="btn wa" aria-disabled="true" title="L-V 7am-7pm, sáb 8am-3pm">Fuera de horario</a>`;
+  return `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(mensajeWa(c.nombre, e, HOY))}">WhatsApp</a>`;
+}
+
+function tarjeta(f, conBotones = true) {
+  const { p, c, e } = f;
+  let monto, sub;
+  if (e.estado === 'atrasado') { monto = fmt(e.interesPendiente); sub = `${e.cuotasAtrasadas} ${e.cuotasAtrasadas === 1 ? 'cuota' : 'cuotas'} desde el ${fechaLarga(e.fechaAtraso, true)}`; }
+  else if (e.estado === 'hoy') { monto = fmt(e.cuota > 0 ? e.interesPendiente : 0); sub = e.cuota > 0 ? 'Vence hoy' : `Sin interés · saldo ${fmt(e.saldoCapital)}`; if (!e.cuota) monto = fmt(e.saldoCapital); }
+  else if (e.estado === 'sininteres') { monto = fmt(e.saldoCapital); sub = `Sin interés · fecha ${fechaLarga(e.proximo)}`; }
+  else if (e.estado === 'pagado') { monto = 'Pagado'; sub = 'Préstamo cancelado'; }
+  else { monto = fmt(e.cuota); sub = `Al día · próximo ${fechaLarga(e.proximo)}`; }
+  return `<div class="row ${e.estado}">
+    <div class="top"><a class="name" href="#/c/${c.id}">${esc(c.nombre)}</a><span class="amt">${monto}</span></div>
+    <div class="sub">${sub}${p.motivo ? ' · ' + esc(p.motivo) : ''} · prestó ${fmt(p.capital)}</div>
+    ${conBotones && e.estado !== 'pagado' ? `<div class="btns">${botonWa(c, e)}<button class="sec" data-pago="${p.id}">Registrar pago</button></div>` : ''}
+  </div>`;
+}
+
+function pintarInicio() {
+  const F = filas(), activos = F.filter(f => f.e.estado !== 'pagado');
+  const mes = HOY.slice(0, 7);
+  const cobradoMes = D.pagos.filter(x => !x.inicial && x.fecha.startsWith(mes)).reduce((s, x) => s + Number(x.valor), 0);
+  const capCalle = activos.reduce((s, f) => s + f.e.saldoCapital, 0);
+  const intMes = activos.reduce((s, f) => s + f.e.cuota, 0);
+  const atrasado = activos.reduce((s, f) => s + f.e.interesPendiente, 0);
+  const hoy = activos.filter(f => f.e.estado === 'hoy');
+  const atr = activos.filter(f => f.e.estado === 'atrasado').sort((a, b) => b.e.interesPendiente - a.e.interesPendiente);
+  const prox = activos.filter(f => ['aldia', 'sininteres'].includes(f.e.estado) && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
+  const porAnio = {};
+  F.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
+  $app.innerHTML = `<header><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></header><main>
+    <div class="grid">
+      <div class="kpi"><span>Capital en la calle</span><b>${fmt(capCalle)}</b></div>
+      <div class="kpi"><span>Interés al mes</span><b>${fmt(intMes)}</b></div>
+      <div class="kpi bad"><span>Atrasado por cobrar</span><b>${fmt(atrasado)}</b></div>
+      <div class="kpi"><span>Cobrado este mes</span><b>${fmt(cobradoMes)}</b></div>
+    </div>
+    <h2>Cobrar hoy (${hoy.length})</h2>${hoy.map(f => tarjeta(f)).join('') || '<p class="empty">Nadie vence hoy.</p>'}
+    <h2>Atrasados (${atr.length})</h2>${atr.map(f => tarjeta(f)).join('') || '<p class="empty">Nadie atrasado. 🎉</p>'}
+    <h2>Próximos 7 días (${prox.length})</h2>${prox.map(f => tarjeta(f, false)).join('') || '<p class="empty">Nada en los próximos 7 días.</p>'}
+    <h2>Todos los clientes</h2>
+    <input class="search" id="buscar" placeholder="Buscar cliente…" autocomplete="off">
+    <div id="lista">${Object.keys(porAnio).map(y => `<h2 data-anio>${y}</h2>${porAnio[y].map(f => tarjeta(f, false)).join('')}`).join('')}</div>
+    ${!horarioPermitido() ? '<p class="hint">WhatsApp de cobro disponible L-V 7am-7pm y sábados 8am-3pm (Ley 2300 de 2023).</p>' : ''}
+  </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
+  document.getElementById('buscar').oninput = ev => {
+    const q = ev.target.value.toLowerCase().trim();
+    document.querySelectorAll('#lista .row').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none');
+    document.querySelectorAll('#lista [data-anio]').forEach(h => h.style.display = q ? 'none' : '');
+  };
+}
+
+function pintarCliente(id) {
+  const c = D.clientes.find(x => x.id === id);
+  if (!c) { location.hash = ''; return; }
+  const F = filas().filter(f => f.c.id === id);
+  const total = F.reduce((s, f) => s + f.e.deuda, 0);
+  $app.innerHTML = `<header><a class="back" href="#">‹ Inicio</a><h1>${esc(c.nombre)}</h1>
+    <small>${c.telefono ? esc(c.telefono) : 'Sin teléfono'}${c.nota ? ' · ' + esc(c.nota) : ''}</small></header><main>
+    <div class="box"><div class="kv"><span>Debe en total</span><b>${fmt(total)}</b></div>
+      <div class="btns"><button class="sec" data-editcli="${c.id}">Editar datos</button><button class="sec" data-nuevopres="${c.id}">Nuevo préstamo</button></div></div>
+    ${F.map(f => {
+      const { p, e, pagos } = f;
+      return `<div class="box"><div><b>Préstamo de ${fmt(p.capital)}</b><span class="tag ${e.estado}">${{ aldia: 'Al día', hoy: 'Vence hoy', atrasado: 'Atrasado', sininteres: 'Sin interés', pagado: 'Pagado' }[e.estado]}</span></div>
+        <p class="sub" style="margin:6px 0 10px">Motivo: ${p.motivo ? esc(p.motivo) : '<i>sin motivo</i>'} <button class="link" data-editpres="${p.id}">editar</button></p>
+        <div class="kv">
+          <span>Fecha del préstamo</span><b>${fechaLarga(p.fecha, true)}</b>
+          <span>Interés mensual</span><b>${e.cuota ? fmt(e.cuota) + ' (10%)' : 'No paga'}</b>
+          <span>Capital pendiente</span><b>${fmt(e.saldoCapital)}</b>
+          ${e.cuota ? `<span>Interés atrasado</span><b>${fmt(e.interesPendiente)}</b>` : ''}
+          ${e.proximo && e.estado !== 'pagado' ? `<span>${e.estado === 'atrasado' ? 'Atrasado desde' : 'Próxima fecha'}</span><b>${fechaLarga(e.proximo, true)}</b>` : ''}
+          <span>Total pagado</span><b>${fmt(e.intPagado + e.capPagado)}</b>
+        </div>
+        ${e.estado !== 'pagado' ? `<div class="btns">${botonWa(c, e)}<button class="pri" data-pago="${p.id}">Registrar pago</button></div>` : ''}
+        <h2 style="margin-top:16px">Pagos</h2>
+        ${pagos.map(x => `<div class="pago"><span>${fechaLarga(x.fecha, true)}${x.inicial ? ' · antes del sistema' : ''}<br><small class="hint">Interés ${fmt(x.a_interes)} · Capital ${fmt(x.a_capital)}${x.nota && !x.inicial ? ' · ' + esc(x.nota) : ''}</small></span>
+          <span style="text-align:right"><b>${fmt(x.valor)}</b><br>${x.inicial ? '' : `<button class="link" data-borrarpago="${x.id}">borrar</button>`}</span></div>`).join('') || '<p class="empty">Aún no hay pagos.</p>'}
+      </div>`;
+    }).join('')}
+  </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
+}
+
+function pintar() {
+  const m = location.hash.match(/^#\/c\/(.+)$/);
+  m ? pintarCliente(m[1]) : pintarInicio();
+  window.scrollTo(0, 0);
+}
+
+// ---------- Formularios ----------
+function hoja(html, onSubmit) {
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<form class="sheet">${html}<div class="err"></div></form>`;
+  document.body.appendChild(bg);
+  const form = bg.querySelector('form'), err = bg.querySelector('.err');
+  const cerrar = () => bg.remove();
+  bg.addEventListener('click', ev => { if (ev.target === bg || ev.target.dataset.cerrar !== undefined) cerrar(); });
+  if (onSubmit) form.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true; err.textContent = '';
+    try { await onSubmit(new FormData(form), form); cerrar(); await cargar(); }
+    catch (e) { err.textContent = e.message; btn.disabled = false; }
+  };
+  return form;
+}
+const pie = txt => `<div class="btns"><button type="button" class="sec" data-cerrar>Cancelar</button><button type="submit" class="pri">${txt}</button></div>`;
+const camposPrestamo = (p = {}) => `
+  <label>Valor prestado</label><input name="capital" inputmode="numeric" required value="${p.capital ?? ''}" placeholder="Ej: 500000">
+  <label>Fecha del préstamo</label><input name="fecha" type="date" required value="${p.fecha ?? HOY}">
+  <label>Motivo del préstamo</label><input name="motivo" required maxlength="300" value="${esc(p.motivo ?? '')}" placeholder="Ej: compra de un GPS">
+  <label class="check"><input type="checkbox" name="con_interes" ${p.tasa === undefined || Number(p.tasa) > 0 ? 'checked' : ''}> Cobra 10% de interés mensual</label>`;
+const datosPrestamo = fd => ({ capital: String(fd.get('capital')).replace(/\D/g, ''), fecha: fd.get('fecha'), motivo: fd.get('motivo'), con_interes: fd.get('con_interes') === 'on' });
+
+function formCliente(c) {
+  hoja(`<h3>${c ? 'Editar cliente' : 'Nuevo cliente'}</h3>
+    <label>Nombre</label><input name="nombre" required maxlength="120" value="${esc(c?.nombre ?? '')}">
+    <label>WhatsApp</label><input name="telefono" inputmode="tel" maxlength="30" value="${esc(c?.telefono ?? '')}" placeholder="3001234567">
+    <label>Nota (opcional)</label><input name="nota" maxlength="300" value="${esc(c?.nota ?? '')}" placeholder="Ej: amiga de Jenny">
+    ${c ? '' : '<h3 style="margin-top:18px">Préstamo</h3>' + camposPrestamo()}
+    ${pie('Guardar')}`, async fd => {
+      const base = { nombre: fd.get('nombre'), telefono: fd.get('telefono'), nota: fd.get('nota') };
+      if (c) await api('accion', { accion: 'editar_cliente', id: c.id, ...base });
+      else await api('accion', { accion: 'crear_cliente', ...base, prestamo: datosPrestamo(fd) });
+    });
+}
+
+function formPrestamo(clienteId, p) {
+  const opts = D.clientes.map(c => `<option value="${c.id}" ${c.id === clienteId ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
+  hoja(`<h3>${p ? 'Editar préstamo' : 'Nuevo préstamo'}</h3>
+    ${p ? '' : `<label>Cliente</label><select name="cliente_id" required><option value="">Elige…</option>${opts}</select>`}
+    ${camposPrestamo(p)}${pie('Guardar')}`, async fd => {
+      if (p) await api('accion', { accion: 'editar_prestamo', id: p.id, ...datosPrestamo(fd) });
+      else await api('accion', { accion: 'crear_prestamo', cliente_id: fd.get('cliente_id'), ...datosPrestamo(fd) });
+    });
+}
+
+function formPago(prestamoId) {
+  const F = filas().filter(f => f.e.estado !== 'pagado');
+  const opts = F.map(f => `<option value="${f.p.id}" ${f.p.id === prestamoId ? 'selected' : ''}>${esc(f.c.nombre)} · ${fmt(f.p.capital)}${f.p.motivo ? ' · ' + esc(f.p.motivo) : ''}</option>`).join('');
+  const form = hoja(`<h3>Registrar pago</h3>
+    <label>Préstamo</label><select name="prestamo_id" required><option value="">Elige…</option>${opts}</select>
+    <p class="hint" id="info"></p>
+    <label>Valor recibido</label><input name="valor" inputmode="numeric" required placeholder="Ej: 45000">
+    <div class="grid"><div><label>A interés</label><input name="a_interes" inputmode="numeric"></div><div><label>A capital</label><input name="a_capital" inputmode="numeric"></div></div>
+    <p class="hint">Se reparte solo: primero el interés y lo que sobre va al capital. Puedes cambiarlo.</p>
+    <label>Fecha</label><input name="fecha" type="date" required value="${HOY}">
+    <label>Nota (opcional)</label><input name="nota" maxlength="300">
+    ${pie('Guardar pago')}`, async fd => {
+      const n = k => Number(String(fd.get(k) || '0').replace(/\D/g, ''));
+      await api('accion', { accion: 'crear_pago', prestamo_id: fd.get('prestamo_id'), valor: n('valor'), a_interes: n('a_interes'), a_capital: n('a_capital'), fecha: fd.get('fecha'), nota: fd.get('nota') });
+    });
+  const sel = form.prestamo_id, val = form.valor;
+  const actual = () => F.find(f => f.p.id === sel.value);
+  const repartir = () => {
+    const f = actual(); if (!f) return;
+    const r = repartirPago(String(val.value).replace(/\D/g, ''), f.e);
+    form.a_interes.value = r.aInteres; form.a_capital.value = r.aCapital;
+  };
+  const info = () => {
+    const f = actual();
+    form.querySelector('#info').textContent = f ? `Interés pendiente ${fmt(f.e.interesPendiente)} · cuota ${fmt(f.e.cuota)} · capital ${fmt(f.e.saldoCapital)}` : '';
+    if (f && !val.value) val.value = f.e.interesPendiente || f.e.cuota || '';
+    repartir();
+  };
+  sel.onchange = () => { val.value = ''; info(); };
+  val.oninput = repartir;
+  form.a_interes.oninput = () => { const v = Number(String(val.value).replace(/\D/g, '')), a = Number(form.a_interes.value.replace(/\D/g, '')); form.a_capital.value = Math.max(0, v - a); };
+  info();
+}
+
+function menu() {
+  const bg = hoja(`<h3>¿Qué quieres registrar?</h3><div class="menu">
+    <button type="button" class="pri" data-m="pago">💵 Un pago</button>
+    <button type="button" class="sec" data-m="prestamo">📄 Un préstamo nuevo</button>
+    <button type="button" class="sec" data-m="cliente">👤 Un cliente nuevo</button></div>
+    <button type="button" class="sec" data-cerrar style="width:100%">Cancelar</button>`);
+  bg.addEventListener('click', ev => {
+    const m = ev.target.dataset.m; if (!m) return;
+    bg.parentElement.remove();
+    const cid = (location.hash.match(/^#\/c\/(.+)$/) || [])[1];
+    if (m === 'pago') formPago(cid && filas().find(f => f.c.id === cid && f.e.estado !== 'pagado')?.p.id);
+    if (m === 'prestamo') formPrestamo(cid);
+    if (m === 'cliente') formCliente();
+  });
+}
+
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('button, a'); if (!t) return;
+  if (t.id === 'fab') return menu();
+  if (t.dataset.pago) return formPago(t.dataset.pago);
+  if (t.dataset.editcli) return formCliente(D.clientes.find(c => c.id === t.dataset.editcli));
+  if (t.dataset.nuevopres) return formPrestamo(t.dataset.nuevopres);
+  if (t.dataset.editpres) return formPrestamo(null, D.prestamos.find(p => p.id === t.dataset.editpres));
+  if (t.dataset.borrarpago) {
+    const ok = hoja(`<h3>¿Borrar este pago?</h3><p class="hint">Úsalo solo si lo registraste por error.</p>${pie('Sí, borrar')}`,
+      async () => api('accion', { accion: 'borrar_pago', id: t.dataset.borrarpago }));
+    return ok;
+  }
+});
+window.addEventListener('hashchange', pintar);
+cargar();
+</script>
+</body>
+</html>
