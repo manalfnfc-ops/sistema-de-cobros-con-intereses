@@ -215,10 +215,12 @@ function pintarInicio() {
 function pintarClientes() {
   const T = totales();
   const porAnio = {};
-  T.F.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
-  $app.innerHTML = `<div class="hero" style="padding-bottom:30px"><div class="wrap"><h1>Clientes</h1><small>${D.clientes.length} clientes · ${D.prestamos.length} préstamos · del más antiguo al más reciente</small></div></div>
+  T.A.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
+  const pagados = T.F.filter(f => f.e.estado === 'pagado');
+  $app.innerHTML = `<div class="hero" style="padding-bottom:30px"><div class="wrap"><h1>Clientes</h1><small>${T.A.length} préstamos activos · del más antiguo al más reciente</small></div></div>
     <main style="margin-top:0"><input class="search" id="buscar" placeholder="🔍 Buscar por nombre, motivo o teléfono…" autocomplete="off">
-    <div id="lista">${Object.keys(porAnio).map(y => `<section data-anio><h2>${y}<span class="n">${porAnio[y].length}</span></h2><div class="cols">${porAnio[y].map(f => `<div data-q="${esc((f.c.nombre + ' ' + (f.p.motivo || '') + ' ' + (f.c.telefono || '') + ' ' + (f.c.nota || '')).toLowerCase())}">${tarjeta(f, false)}</div>`).join('')}</div></section>`).join('')}</div>
+    <div id="lista">${Object.keys(porAnio).map(y => `<section data-anio><h2>${y}<span class="n">${porAnio[y].length}</span></h2><div class="cols">${porAnio[y].map(f => `<div data-q="${esc((f.c.nombre + ' ' + (f.p.motivo || '') + ' ' + (f.c.telefono || '') + ' ' + (f.c.nota || '')).toLowerCase())}">${tarjeta(f, false)}</div>`).join('')}</div></section>`).join('')}
+    ${pagados.length ? `<section data-anio><h2>✅ Ya pagaron todo<span class="n" style="background:var(--ok)">${pagados.length}</span></h2><div class="cols">${pagados.map(f => `<div data-q="${esc((f.c.nombre + ' ' + (f.p.motivo || '')).toLowerCase())}">${tarjeta(f, false)}</div>`).join('')}</div></section>` : ''}</div>
   </main>${nav('clientes')}`;
   document.getElementById('buscar').oninput = ev => {
     const q = ev.target.value.toLowerCase().trim();

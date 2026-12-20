@@ -54,6 +54,9 @@ export function estadoPrestamo(p, pagos, hoy) {
     // Sin interés: recordatorio el mismo día de cada mes.
     let n = 1;
     while (fechaCuota(p.fecha, n) < hoy) n++;
+    // Si ya abonó en este ciclo (después de la fecha anterior), queda cumplido hasta el próximo mes.
+    const anterior = fechaCuota(p.fecha, n - 1);
+    if (fechaCuota(p.fecha, n) === hoy && pagos.some(x => !x.inicial && x.fecha > anterior && x.fecha <= hoy)) n++;
     r.proximo = fechaCuota(p.fecha, n);
     r.estado = r.proximo === hoy ? 'hoy' : 'sininteres';
   }

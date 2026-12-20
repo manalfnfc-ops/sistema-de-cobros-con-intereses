@@ -44,3 +44,8 @@ assert.deepEqual(ml.map(m => m.estado), ['pagado', 'pagado', 'debe', 'proximo'])
 const mp = mesesInteres({ capital: 200000, fecha: '2026-09-20', tasa: .1 }, [{ a_interes: 50000 }], '2026-12-20');
 assert.deepEqual(mp.map(m => m.estado), ['pagado', 'pagado', 'parcial', 'proximo']);
 console.log('meses OK');
+const v = estadoPrestamo({ capital: 2287000, fecha: '2026-05-20', tasa: 0 }, [{ a_interes: 0, a_capital: 335000, inicial: true, fecha: '2026-12-20' }, { a_interes: 0, a_capital: 1000000, fecha: '2026-12-17' }], '2026-12-20');
+assert.equal(v.estado, 'sininteres'); assert.equal(v.proximo, '2027-01-20'); assert.equal(v.saldoCapital, 952000);
+const pag = estadoPrestamo({ capital: 100000, fecha: '2026-09-23', tasa: .1 }, [{ a_interes: 20000, a_capital: 100000 }], '2026-12-20');
+assert.equal(pag.estado, 'pagado');
+console.log('pagados OK');
