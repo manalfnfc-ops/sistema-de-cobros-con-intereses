@@ -38,3 +38,9 @@ assert.equal(horarioPermitido(new Date('2026-12-21T08:00:00-05:00')), true);
 assert.equal(horarioPermitido(new Date('2026-12-26T15:30:00-05:00')), false); // sábado tarde
 console.log(mensajeWa('Fernando Bustos', estadoPrestamo(...casos.Fernando[0], HOY), HOY));
 console.log('OK');
+import { mesesInteres } from './calc.js';
+const ml = mesesInteres({ capital: 200000, fecha: '2026-09-20', tasa: .1 }, [{ a_interes: 40000 }], '2026-12-20');
+assert.deepEqual(ml.map(m => m.estado), ['pagado', 'pagado', 'debe', 'proximo']);
+const mp = mesesInteres({ capital: 200000, fecha: '2026-09-20', tasa: .1 }, [{ a_interes: 50000 }], '2026-12-20');
+assert.deepEqual(mp.map(m => m.estado), ['pagado', 'pagado', 'parcial', 'proximo']);
+console.log('meses OK');

@@ -99,3 +99,20 @@ export function mensajeWa(nombre, est, hoy) {
   }
   return `Hola ${primer} 👋 Te recuerdo que hoy se cumple tu fecha. ¡Feliz día!\nAtentamente, Nuri`;
 }
+
+// Estado de cada mes de interés: los pagos de interés cubren los meses en orden, del más antiguo al más nuevo.
+export function mesesInteres(p, pagos, hoy) {
+  const cuota = Math.round(Number(p.capital) * Number(p.tasa));
+  if (!cuota) return [];
+  const venc = cuotasVencidas(p.fecha, hoy);
+  let resto = pagos.reduce((s, x) => s + Number(x.a_interes), 0);
+  const out = [];
+  for (let n = 1; n <= venc + 1; n++) {
+    const fecha = fechaCuota(p.fecha, n);
+    const cubre = Math.min(cuota, Math.max(0, resto)); resto -= cubre;
+    let estado = cubre >= cuota ? 'pagado' : cubre > 0 ? 'parcial' : n <= venc ? 'debe' : 'proximo';
+    if (n === venc + 1 && estado !== 'pagado') estado = cubre > 0 ? 'parcial' : 'proximo';
+    out.push({ n, fecha, estado, pagado: cubre, cuota });
+  }
+  return out;
+}
