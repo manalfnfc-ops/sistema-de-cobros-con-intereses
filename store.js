@@ -21,6 +21,17 @@ export function leer() {
     if (d && Array.isArray(d.clientes)) {
       let cambio = false;
       for (const c of d.clientes) { const n = normalizarTelefono(c.telefono); if (n !== (c.telefono ?? null)) { c.telefono = n; cambio = true; } }
+      // Corrección única: separar el abono de 1.000.000 del 17 dic 2026 que quedó dentro de "pagos antes del sistema".
+      if (!d.fix20261217) {
+        for (const x of d.pagos) {
+          const pr = d.prestamos.find(p => p.id === x.prestamo_id);
+          if (x.inicial && Number(x.a_capital) === 1335000 && pr && Number(pr.capital) === 2287000 && Number(pr.tasa) === 0) {
+            x.valor = 335000; x.a_capital = 335000;
+            d.pagos.unshift({ id: nuevoId(), prestamo_id: x.prestamo_id, fecha: '2026-12-17', valor: 1000000, a_interes: 0, a_capital: 1000000, nota: 'Abono', inicial: false });
+          }
+        }
+        d.fix20261217 = true; cambio = true;
+      }
       if (cambio) localStorage.setItem(KEY, JSON.stringify(d));
       return { ...vacio(), ...d };
     }
