@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
 <meta name="theme-color" content="#0f3d3e">
 <title>Cobros</title>
 <style>
@@ -54,35 +55,41 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <div id="app"><main><p class="empty">Cargando…</p></main></div>
 <script type="module">
 import { hoyBogota, estadoPrestamo, repartirPago, horarioPermitido, telefonoWa, fechaLarga, mensajeWa, diasEntre } from './calc.js';
-
-// Clave del enlace privado: llega como ?k=... la primera vez y queda guardada en este celular.
-const qs = new URLSearchParams(location.search);
-if (qs.get('k')) { localStorage.setItem('clave', qs.get('k')); history.replaceState(null, '', location.pathname + location.hash); }
-const CLAVE = localStorage.getItem('clave') || '';
+import { leer, accion, descargarRespaldo, restaurar, descargarExcel } from './store.js';
 
 const $app = document.getElementById('app');
 const fmt = n => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D = { clientes: [], prestamos: [], pagos: [] }, HOY = hoyBogota();
+let D = leer(), HOY = hoyBogota();
+const api = async (_ruta, body) => accion(body);
+async function cargar() { D = leer(); HOY = hoyBogota(); pintar(); }
 
-async function api(ruta, body) {
-  const r = await fetch('/api/' + ruta, {
-    method: body ? 'POST' : 'GET',
-    headers: { 'x-clave': CLAVE, ...(body ? { 'Content-Type': 'application/json' } : {}) },
-    body: body ? JSON.stringify(body) : undefined
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Error ' + r.status);
-  return j;
+const ESTADOS = { aldia: 'Al día', hoy: 'Vence hoy', atrasado: 'Atrasado', sininteres: 'Sin interés', pagado: 'Pagado' };
+function excel() {
+  const F = filas().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha));
+  const cli = Object.fromEntries(D.clientes.map(c => [c.id, c]));
+  const pres = Object.fromEntries(D.prestamos.map(p => [p.id, p]));
+  descargarExcel([
+    { nombre: 'Préstamos', filas: [
+      ['Cliente', 'WhatsApp', 'Nota', 'Motivo', 'Fecha préstamo', 'Valor prestado', 'Interés mensual', 'Capital pendiente', 'Interés atrasado', 'Debe en total', 'Estado', 'Próxima fecha'],
+      ...F.map(({ c, p, e }) => [c.nombre, c.telefono || '', c.nota || '', p.motivo || '', p.fecha, Number(p.capital), e.cuota, e.saldoCapital, e.interesPendiente, e.deuda, ESTADOS[e.estado], e.estado === 'pagado' ? '' : e.proximo || ''])
+    ] },
+    { nombre: 'Pagos', filas: [
+      ['Cliente', 'Motivo', 'Fecha', 'Valor', 'A interés', 'A capital', 'Nota'],
+      ...D.pagos.filter(x => pres[x.prestamo_id]).map(x => { const p = pres[x.prestamo_id]; return [cli[p.cliente_id]?.nombre || '', p.motivo || '', x.fecha, Number(x.valor), Number(x.a_interes), Number(x.a_capital), x.inicial ? 'Pagos anteriores al sistema' : (x.nota || '')]; })
+    ] }
+  ]);
 }
-
-async function cargar() {
-  try { D = await api('datos'); HOY = hoyBogota(); pintar(); }
-  catch (e) {
-    $app.innerHTML = `<header><h1>Cobros</h1></header><main><div class="box">${e.message === 'Enlace no válido'
-      ? 'Abre la página desde tu enlace privado (el que termina en <b>?k=…</b>).'
-      : 'No se pudo cargar: ' + esc(e.message)}</div></main>`;
-  }
+function elegirRespaldo() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    const txt = await f.text();
+    const n = D.clientes.length;
+    hoja(`<h3>¿Cargar esta copia?</h3><p class="hint">${n ? `Se reemplazan los ${n} clientes que tienes ahora en este celular por los del archivo.` : 'Se cargan los clientes del archivo.'}</p>${pie('Sí, cargar')}`,
+      async () => restaurar(txt));
+  };
+  inp.click();
 }
 
 // Une cada préstamo con su cliente, pagos y estado.
@@ -128,7 +135,16 @@ function pintarInicio() {
   const prox = activos.filter(f => ['aldia', 'sininteres'].includes(f.e.estado) && diasEntre(HOY, f.e.proximo) <= 7).sort((a, b) => a.e.proximo.localeCompare(b.e.proximo));
   const porAnio = {};
   F.slice().sort((a, b) => a.p.fecha.localeCompare(b.p.fecha)).forEach(f => (porAnio[f.p.fecha.slice(0, 4)] ||= []).push(f));
+  if (!D.clientes.length) {
+    $app.innerHTML = `<header><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></header><main>
+      <div class="box"><b>Aún no hay clientes en este celular.</b><p class="hint">Si tienes una copia de seguridad (archivo .json), cárgala. Si no, crea tu primer cliente con el botón +.</p>
+      <div class="btns"><button class="pri" data-restaurar>📂 Cargar copia de seguridad</button></div></div>
+    </main><button class="fab" id="fab" aria-label="Agregar">+</button>`;
+    return;
+  }
+  const sinRespaldo = !D.respaldo || diasEntre(D.respaldo, HOY) >= 7;
   $app.innerHTML = `<header><h1>Cobros</h1><small>${fechaLarga(HOY, true)}</small></header><main>
+    ${sinRespaldo ? `<div class="box" style="border-color:var(--warn)"><b>Haz tu copia de seguridad</b><p class="hint">Los datos viven solo en este celular. ${D.respaldo ? 'Tu última copia fue el ' + fechaLarga(D.respaldo, true) + '.' : 'Aún no has hecho ninguna.'} Guárdala en tu Drive o WhatsApp.</p><div class="btns"><button class="pri" data-respaldo>💾 Descargar copia</button></div></div>` : ''}
     <div class="grid">
       <div class="kpi"><span>Capital en la calle</span><b>${fmt(capCalle)}</b></div>
       <div class="kpi"><span>Interés al mes</span><b>${fmt(intMes)}</b></div>
@@ -273,7 +289,11 @@ function menu() {
   const bg = hoja(`<h3>¿Qué quieres registrar?</h3><div class="menu">
     <button type="button" class="pri" data-m="pago">💵 Un pago</button>
     <button type="button" class="sec" data-m="prestamo">📄 Un préstamo nuevo</button>
-    <button type="button" class="sec" data-m="cliente">👤 Un cliente nuevo</button></div>
+    <button type="button" class="sec" data-m="cliente">👤 Un cliente nuevo</button>
+    <h3 style="margin-top:16px">Mis datos</h3>
+    <button type="button" class="sec" data-m="excel">📊 Descargar Excel</button>
+    <button type="button" class="sec" data-m="respaldo">💾 Descargar copia de seguridad</button>
+    <button type="button" class="sec" data-m="restaurar">📂 Cargar copia de seguridad</button></div>
     <button type="button" class="sec" data-cerrar style="width:100%">Cancelar</button>`);
   bg.addEventListener('click', ev => {
     const m = ev.target.dataset.m; if (!m) return;
@@ -282,12 +302,17 @@ function menu() {
     if (m === 'pago') formPago(cid && filas().find(f => f.c.id === cid && f.e.estado !== 'pagado')?.p.id);
     if (m === 'prestamo') formPrestamo(cid);
     if (m === 'cliente') formCliente();
+    if (m === 'excel') excel();
+    if (m === 'respaldo') { descargarRespaldo(); cargar(); }
+    if (m === 'restaurar') elegirRespaldo();
   });
 }
 
 document.addEventListener('click', async ev => {
   const t = ev.target.closest('button, a'); if (!t) return;
   if (t.id === 'fab') return menu();
+  if (t.dataset.respaldo !== undefined) { descargarRespaldo(); return cargar(); }
+  if (t.dataset.restaurar !== undefined) return elegirRespaldo();
   if (t.dataset.pago) return formPago(t.dataset.pago);
   if (t.dataset.editcli) return formCliente(D.clientes.find(c => c.id === t.dataset.editcli));
   if (t.dataset.nuevopres) return formPrestamo(t.dataset.nuevopres);
