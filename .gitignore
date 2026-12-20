@@ -6,3 +6,4 @@ node_modules
 cobros-respaldo-*.json
 mis-clientes*.json
 *.xlsx
+*.png
